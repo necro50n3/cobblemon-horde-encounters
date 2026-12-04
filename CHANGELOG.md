@@ -1,2 +1,3 @@
 - Fixed certain issues with horde battle starter logic.
 - Added a dimension blacklist to prevent horde battles from starting in certain dimensions.
+  - This also fixes the incompatibility with Cobblemon Hyperspace & Wormholes.
