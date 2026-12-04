@@ -9,12 +9,14 @@ import com.necro.asymmetric.battles.common.api.spawning.BattleSpawnDetail;
 import com.necro.asymmetric.battles.common.util.PropertyExtractors;
 import com.necro.horde.encounters.common.HordeEncounters;
 import kotlin.ranges.IntRange;
+import net.minecraft.resources.ResourceLocation;
 
 import java.util.*;
 
 public class ConfigCache {
     private static final Map<String, List<PokemonProperties>> POKEMON_BLACKLIST = new HashMap<>();
     private static final Set<CustomPokemonProperty> ASPECT_BLACKLIST = new HashSet<>();
+    private static final Set<ResourceLocation> DIMENSION_BLACKLIST = new HashSet<>();
 
     public static void init() {
         Arrays.stream(HordeEncounters.CONFIG.pokemon_blacklist)
@@ -35,6 +37,11 @@ public class ConfigCache {
             .map(AspectPropertyType.INSTANCE::fromString)
             .toList()
         );
+
+        DIMENSION_BLACKLIST.addAll(Arrays.stream(HordeEncounters.CONFIG.dimension_blacklist)
+            .map(ResourceLocation::parse)
+            .toList()
+        );
     }
 
     public static void onServerStarted() {
@@ -44,6 +51,7 @@ public class ConfigCache {
     public static boolean canHorde(PokemonEntity pokemonEntity) {
         if (isLabelBlacklisted(pokemonEntity)) return false;
         else if (isPropertyBlacklisted(pokemonEntity)) return false;
+        else if (isDimensionBlacklisted(pokemonEntity)) return false;
         else return !isAspectBlacklisted(pokemonEntity);
     }
 
@@ -61,6 +69,10 @@ public class ConfigCache {
 
     private static boolean isAspectBlacklisted(PokemonEntity pokemonEntity) {
         return ASPECT_BLACKLIST.stream().anyMatch(aspect -> aspect.matches(pokemonEntity));
+    }
+
+    public static boolean isDimensionBlacklisted(PokemonEntity pokemonEntity) {
+        return DIMENSION_BLACKLIST.contains(pokemonEntity.level().dimension().location());
     }
 
     public static void setLevelOffset(BattleSpawnDetail detail) {

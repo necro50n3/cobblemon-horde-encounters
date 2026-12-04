@@ -1,2 +1,2 @@
-- Fixed crash when starting a horde battle from a fishing encounter.
-- Updated default aspect blacklist with new raid boss aspect.
+- Fixed certain issues with horde battle starter logic.
+- Added a dimension blacklist to prevent horde battles from starting in certain dimensions.

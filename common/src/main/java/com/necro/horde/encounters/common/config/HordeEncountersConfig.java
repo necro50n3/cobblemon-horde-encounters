@@ -39,6 +39,9 @@ public class HordeEncountersConfig implements ConfigData {
     @Comment("A list of Pokémon aspects to blacklist from random horde encounters.")
     public String[] aspects_blacklist = { "raid-boss" };
 
+    @Comment("A list of dimensions to disable random horde encounters.")
+    public String[] dimension_blacklist = { "cobblemonraiddens:raid_dimension", "hyperspace_wormholes:hyperspace" };
+
     @Comment(
         """
         A list of random horde spawn overriders from Pokémon properties. Supports property strings such as "rattata alolan".
